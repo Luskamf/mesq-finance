@@ -685,18 +685,48 @@ function syForget(){if(!confirm('Remover a configuração da sincronização des
 function syLink(){let link=location.origin+location.pathname+'#sync='+btoa(JSON.stringify({u:SY.url,k:SY.key}));navigator.clipboard?.writeText(link).then(()=>toast('Link copiado. Abra no outro aparelho (no app instalado, cole o endereço no navegador antes de instalar).'),()=>prompt('Copie o link:',link))}
 function syFromHash(){let m=location.hash.match(/#sync=([A-Za-z0-9+/=]+)/);if(!m)return;try{let c=JSON.parse(atob(m[1]));if(c.u&&c.k){Object.assign(SY,{url:c.u,key:c.k});sySave();toast('Sincronização configurada. Entre com seu e-mail em Configurações.');page='Configurações'}}catch{}history.replaceState(null,'',location.pathname)}
 
+
+/* login com senha */
+function syAuthMsg(j,st){let m=(j&&(j.msg||j.error_description||j.message||j.error))||('Erro '+st);
+  if(/invalid login/i.test(m))return 'E-mail ou senha incorretos.';if(/not confirmed/i.test(m))return 'Falta confirmar o e-mail: abra o link que chegou na sua caixa de entrada (veja o spam) e depois clique em Entrar.';
+  if(/already registered|already exists/i.test(m))return 'Este e-mail já tem acesso. Use Entrar (ou Esqueci a senha).';if(/at least|weak|short/i.test(m))return 'A senha precisa ter pelo menos 6 caracteres.';
+  if(/rate limit|too many|seconds/i.test(m))return 'Muitas tentativas. Espere alguns minutos e tente de novo.';return m}
+async function syAuthPost(path,body){let r=await fetch(SY.url+path,{method:'POST',headers:{apikey:SY.key,'Content-Type':'application/json'},body:JSON.stringify(body)});let j=await r.json().catch(()=>({}));if(!r.ok)throw Error(syAuthMsg(j,r.status));return j}
+function syRedirect(){return encodeURIComponent(location.protocol.startsWith('http')?location.origin+location.pathname:'https://luskamf.github.io/mesq-finance/')}
+function syCreds(){let email=($('syemail')?.value||'').trim().toLowerCase(),password=$('sypass')?.value||'';if(!/^\S+@\S+\.\S+$/.test(email)){alert('Digite o e-mail.');return null}SY.email=email;sySave();return {email,password}}
+async function syPassLogin(){let c=syCreds();if(!c)return;if(c.password.length<6)return alert('Digite a senha (mínimo 6 caracteres).');
+  try{let j=await syAuthPost('/auth/v1/token?grant_type=password',c);syTok(j);SY.info='';sySave();await syConnect()}catch(e){alert(e instanceof TypeError?'Sem conexão.':e.message)}syRefreshPanel()}
+async function sySignup(){let c=syCreds();if(!c)return;if(c.password.length<6)return alert('Escolha uma senha com pelo menos 6 caracteres.');
+  try{let j=await syAuthPost('/auth/v1/signup?redirect_to='+syRedirect(),c);if(j.access_token){syTok(j);await syConnect()}
+    else{SY.info=`Enviamos um e-mail de confirmação para ${c.email}. Abra o link (em qualquer aparelho) e depois volte aqui e clique em Entrar.`;sySave()}}
+  catch(e){alert(e instanceof TypeError?'Sem conexão.':e.message)}syRefreshPanel()}
+async function syForgot(){let email=($('syemail')?.value||'').trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(email))return alert('Digite o e-mail primeiro.');
+  try{await syAuthPost('/auth/v1/recover?redirect_to='+syRedirect(),{email});SY.email=email;SY.info=`Enviamos um link para ${email}. Abra-o neste aparelho para criar uma senha nova.`;sySave()}catch(e){alert(e.message)}syRefreshPanel()}
+async function syNewPass(){let p=$('synewpass').value||'';if(p.length<6)return alert('A senha precisa ter pelo menos 6 caracteres.');
+  try{await syFetch('/auth/v1/user',{method:'PUT',body:JSON.stringify({password:p})});SY.needPass=false;sySave();toast('Senha nova salva.')}catch(e){alert(syAuthMsg({msg:e.message}))}syRefreshPanel()}
+async function syFromAuthHash(){let h=new URLSearchParams(location.hash.slice(1));
+  if(h.get('error_description')){history.replaceState(null,'',location.pathname);page='Configurações';render();return alert('O link do e-mail não funcionou: '+h.get('error_description').replace(/\+/g,' ')+'. Tente Entrar com a senha, ou peça outro link.')}
+  if(!h.get('access_token'))return;history.replaceState(null,'',location.pathname);
+  if(!syOn()){page='Configurações';render();return alert('E-mail confirmado. Agora abra o link de configuração da sincronização (ou cole o endereço e a chave) e clique em Entrar.')}
+  syTok({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:h.get('expires_in')});
+  try{let u=await syFetch('/auth/v1/user');if(u?.email)SY.email=u.email}catch{}
+  SY.info='';if(h.get('type')==='recovery')SY.needPass=true;sySave();page='Configurações';render();
+  toast(h.get('type')==='recovery'?'Crie a sua nova senha em Configurações › Sincronização.':'E-mail confirmado. Você entrou na sincronização.');await syConnect()}
 /* interface */
 function syPanel(){
   let st;
   if(!syOn())st=`<p>Liga seus aparelhos e os da Carol aos mesmos dados. Cole as duas informações do seu projeto Supabase (Project Settings › API):</p>
     <div class="grid impctl"><label>Endereço do projeto<input id="syurl" placeholder="https://xxxx.supabase.co" value="${esc(SY.url||'')}"></label><label>Chave pública (anon / publishable)<input id="sykey" placeholder="eyJ... ou sb_publishable_..." autocomplete="off"></label></div><p><label>Ou cole aqui o link de configuração recebido de outro aparelho<input id="sylink" placeholder="https://…#sync=…" autocomplete="off"></label></p><p><button class="primary" onclick="sySetup()">Salvar</button></p>`;
-  else if(!syLogged())st=SY.codeSent&&Date.now()-SY.codeSent<3600e3?`<p>Digite o código de 6 dígitos enviado para <b>${esc(SY.email)}</b>.</p><div class="row"><input id="sycode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="000000" style="max-width:160px" onkeydown="if(event.key==='Enter')syVerify()"><button class="primary" onclick="syVerify()">Entrar</button>${btn('Reenviar código','sySendCode()')}${btn('Trocar e-mail',"SY.codeSent=0;syRefreshPanel()")}</div>`
-    :`<p>Entre com o seu e-mail. Você recebe um código de 6 dígitos.</p><div class="row"><input id="syemail" type="email" autocomplete="email" placeholder="seu@email.com" value="${esc(SY.email||'')}" style="max-width:280px" onkeydown="if(event.key==='Enter')sySendCode()"><button class="primary" onclick="sySendCode()">Enviar código</button></div>`;
+  else if(!syLogged())st=SY.codeSent&&Date.now()-SY.codeSent<3600e3?`<p>Digite o código de 6 dígitos enviado para <b>${esc(SY.email)}</b>.</p><div class="row"><input id="sycode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="000000" style="max-width:160px" onkeydown="if(event.key==='Enter')syVerify()"><button class="primary" onclick="syVerify()">Entrar</button>${btn('Voltar',"SY.codeSent=0;syRefreshPanel()")}</div>`
+    :`${SY.info?`<p class="green">${esc(SY.info)}</p>`:''}<p>Entre com o seu e-mail e senha. <small>Na primeira vez, cada pessoa clica em <b>Criar acesso</b> e confirma pelo link que chega no e-mail.</small></p>
+    <div class="grid impctl"><label>E-mail<input id="syemail" type="email" autocomplete="username" placeholder="seu@email.com" value="${esc(SY.email||'')}"></label><label>Senha<input id="sypass" type="password" autocomplete="current-password" placeholder="mínimo 6 caracteres" onkeydown="if(event.key==='Enter')syPassLogin()"></label></div>
+    <div class="row"><button class="primary" onclick="syPassLogin()">Entrar</button>${btn('Criar acesso','sySignup()')}${btn('Esqueci a senha','syForgot()')}</div>`;
   else if(!SY.ready)st=SY.err&&!SY.choice?`<p class="red">${esc(SY.err)}</p><div class="row">${btn('Tentar de novo','syConnect()')}${btn('Sair','syLogout()')}</div>`:SY.choice==='upload'?`<p>A nuvem está vazia. Envie os dados deste aparelho para começar (${s.tx.length} lançamentos). Depois, nos outros aparelhos, é só entrar.</p><p><button class="primary" onclick="syUpload(false)">Enviar dados deste aparelho</button></p>`
     :SY.choice==='ask'?`<p>A nuvem já tem dados (<b>${SY.remoteTx}</b> lançamentos) e este aparelho também (<b>${s.tx.length}</b>). Qual vale?</p><p><button class="primary" onclick="syGetSince(0).then(syAdopt)">Usar os dados da nuvem</button> ${btn('Substituir a nuvem por este aparelho','syUpload(true)')}</p><p><small>Ao usar os dados da nuvem, uma cópia dos dados deste aparelho fica guardada em Importar e backup › Cópias de segurança.</small></p>`
     :`<p>Conectando…</p>${btn('Tentar de novo','syConnect()')}`;
   else{let n=syPendingN();st=`<p>${SY.err?`<span class="red">${esc(SY.err)}</span>`:n?`<b>${n}</b> alteração(ões) aguardando envio.`:'<span class="green">Tudo sincronizado.</span>'} Conectado como <b>${esc(SY.email||'')}</b>. Última sincronização: ${SY.lastOk?fmtTime(SY.lastOk):'—'}.</p>
-    <div class="row">${btn('Sincronizar agora','syNow()')}${btn('Copiar link para outro aparelho','syLink()')}${btn('Sair','syLogout()')}</div>`}
+    <div class="row">${btn('Sincronizar agora','syNow()')}${btn('Copiar link para outro aparelho','syLink()')}${btn('Trocar senha',"SY.needPass=true;syRefreshPanel()")}${btn('Sair','syLogout()')}</div>`}
+  if(SY.needPass&&syLogged())st=`<p><b>Crie a sua nova senha.</b></p><div class="row"><input id="synewpass" type="password" autocomplete="new-password" placeholder="nova senha (mínimo 6)" style="max-width:240px" onkeydown="if(event.key==='Enter')syNewPass()"><button class="primary" onclick="syNewPass()">Salvar senha</button>${btn('Cancelar',"SY.needPass=false;sySave();syRefreshPanel()")}</div>`+st;
   if(SY.err&&!SY.ready&&SY.choice)st+=`<p class="red"><small>${esc(SY.err)}</small></p>`;
   return `<div id="sypanel"><h3>Sincronização entre aparelhos</h3>${st}<p><small>As alterações são enviadas na hora e os outros aparelhos recebem em até 20 segundos (ou ao abrir o app). Sem internet, tudo continua funcionando e é enviado quando a conexão voltar. Se duas pessoas editarem o mesmo lançamento ao mesmo tempo, vale a última alteração.${syOn()?` ${btn('Remover configuração','syForget()')}`:''}</small></p></div>`;
 }
@@ -704,7 +734,7 @@ function syRefreshPanel(){let p=$('sypanel');if(p)p.outerHTML=syPanel();syPill()
 function syPill(){let el=$('syncpill');if(!el)return;if(!syOn()){el.hidden=true;return}el.hidden=false;let n=syPendingN();
   let [txt,cls]=!syLogged()?['☁︎ Entrar','warn']:!SY.ready?['☁︎ Configurar','warn']:SY.err?[`☁︎ ${SY.err==='Sem conexão'?'Offline':'Erro'}${n?' · '+n:''}`,'warn']:n?['☁︎ Enviando…','']:['☁︎ Sincronizado','ok'];
   el.textContent=txt;el.className='syncpill '+cls;el.title=SY.err||'';el.onclick=()=>go('Configurações')}
-syLoad();syFromHash();
+syLoad();syFromHash();setTimeout(syFromAuthHash,300);
 setInterval(()=>{if(!document.hidden&&SY?.ready&&syLogged())syNow()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SY?.ready&&syLogged())syNow()});
 addEventListener('online',()=>{if(SY?.ready&&syLogged())syNow()});
