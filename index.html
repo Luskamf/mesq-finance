@@ -1525,6 +1525,22 @@ function salesBox38(){let rr=invData().filter(r=>r.price-invReceived(r)>.005);if
   if(page!=='Cartões')CM38='';
   return _r.apply(this,arguments)}})();
 
+/* ===== V3.8 — saldo da conta: digite o que o banco mostra hoje ===== */
+function accMoves38(a){let open=a.openingDate||now(),today=now();return bankEntries().filter(t=>t.account===a.id&&t.date>=open&&t.date<=today)}
+bankSetup=function(id){let a=s.accounts.find(x=>x.id===id)||{},isNew=!a.id,cur=a.id?(a.configured?bankBalance(a):sum(accMoves38(a),t=>t.value)):0;
+  clientDialog(isNew?'Nova conta':'Saldo de '+esc(a.name),
+   (isNew?invField('name','Nome da conta',a.name,'text','required placeholder="Ex.: Itaú"')+`<label>Área<select name="scope"><option>Família</option><option>MESQ FILMS</option></select></label>`:'')+
+   `<label>Quanto tem hoje nesta conta?<input name="today" inputmode="decimal" required placeholder="Ex.: 2.350,00" value="${a.configured?String(cur.toFixed(2)).replace('.',','):''}"></label>
+    <p class="muted">Abra o app do banco e copie o saldo que aparece agora. A partir daqui, tudo que você lançar nesta conta (Pix, débito, pagamento de fatura, recebimento) entra ou sai desse saldo na hora.</p>
+    ${!isNew&&accMoves38(a).length?`<p class="muted">Já existem ${accMoves38(a).length} movimentações lançadas nesta conta até hoje; elas já estão dentro do saldo que você digitar.</p>`:''}`,
+   f=>{let v=Number(String(f.get('today')).replace(/\s|R\$/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));if(!Number.isFinite(v))throw Error('Digite o saldo, por exemplo 2350,00');
+     if(isNew){s.accounts.push({id:uid(),name:f.get('name'),scope:f.get('scope')||'Família',value:v,openingDate:now(),configured:true});return}
+     let x=s.accounts.find(y=>y.id===id);x.openingDate=x.openingDate||now();x.configured=true;allDirty();x.value=Math.round((v-sum(accMoves38(x),t=>t.value))*100)/100})};
+// conta sem saldo inicial ainda mostra o que entrou e saiu
+(function(){const _a=accBox38;accBox38=function(){let h=_a();
+  return h.replace(/<b class="pv">—<\/b>/g,'<b class="pv">—</b>').replace(/(onclick="bankSetup\('([^']+)'\)"[\s\S]*?<small>)<span class="warn">toque para definir o saldo<\/span>(<\/small><\/span>)<b class="pv">—<\/b>/g,(m0,p1,id,p3)=>{let a=s.accounts.find(x=>x.id===id),mv=a?sum(accMoves38(a),t=>t.value):0;
+    return p1+`<span class="warn">${mv?`movimentou ${mv<0?'−':'+'}${money(Math.abs(mv))} · `:''}toque e digite o saldo de hoje</span>`+p3+'<b class="pv warn">definir</b>'})}})();
+
 bankInit();
 
 s.clients??=structuredClone(seed.clients);migrate22(s);classifyKnown();if(!s.invExample31){invExample();s.invExample31=true;}
