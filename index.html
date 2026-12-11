@@ -269,6 +269,119 @@ html[data-theme=dark] .identity strong span{color:#F0C75A!important}
 .brand36 b{display:block;font-family:'Red Hat Display',sans-serif;font-weight:900;font-size:24px;letter-spacing:.03em;line-height:1}
 .brand36 span{display:block;font-family:'Red Hat Display',sans-serif;font-weight:600;font-size:10px;letter-spacing:.42em;color:#F0C75A;margin-top:5px}
 .brand36 small{margin-left:auto;color:#AFC0E6;font-size:12px;text-align:right;max-width:90px}
+/* ---- detalhes de Entradas/Saídas/Sobra ---- */
+.kpi.click36{cursor:pointer;transition:transform .15s,border-color .15s}
+.kpi.click36:hover{border-color:var(--blue);transform:translateY(-1px)}
+.kpi.click36 small{display:flex;justify-content:space-between;gap:6px}
+.kpi.click36 .more{color:var(--blue);font-weight:600;font-size:11px}
+#det36{padding:0;width:min(760px,100vw);max-height:92vh;background:var(--bg);color:var(--ink);overflow:auto}
+#det36::backdrop{background:#000a;backdrop-filter:blur(3px)}
+#det36 .dhead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+#det36 .dtabs{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:12px}
+#det36 .dtabs button{border:0;background:none;padding:8px 14px;border-radius:9px;font-weight:600;color:var(--mut)}
+#det36 .dtabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px #0003}
+#det36 .dmonth{display:flex;align-items:center;gap:6px;font-weight:600}
+#det36 .dclose{margin-left:auto}
+#det36 .dbody{padding:18px 20px 24px;display:flex;flex-direction:column;gap:16px}
+#det36 .dsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#det36 .dsum>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+#det36 .dsum small{color:var(--mut);font-size:12px}
+#det36 .dsum b{font-family:'Red Hat Display',sans-serif;font-size:22px;font-weight:700;white-space:nowrap}
+#det36 .dprog{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:-6px}#det36 .dprog i{display:block;height:100%}
+#det36 .dfilt{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#det36 .dfilt input{flex:1;min-width:200px}
+#det36 .seg{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);padding:3px;border-radius:11px}
+#det36 .seg button{border:0;background:none;padding:7px 12px;border-radius:8px;font-size:13px;color:var(--mut);font-weight:600}
+#det36 .seg button.on{background:var(--blue);color:#fff}
+#det36 .dsec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+#det36 .dsech{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+#det36 .dsech h3{margin:0;font-size:15px}
+#det36 .chips{display:flex;gap:6px;flex-wrap:wrap}
+#det36 .chip{border:1px solid var(--line);background:none;border-radius:20px;padding:5px 11px;font-size:12px;font-weight:600;color:var(--mut)}
+#det36 .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+#det36 .dbar{position:relative;display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;border:0;background:var(--bg);border-radius:12px;padding:10px 12px;overflow:hidden;width:100%}
+#det36 .dbar i{position:absolute;left:0;bottom:0;height:3px;opacity:.9}
+#det36 .dbar:hover{outline:1px solid var(--blue)}
+#det36 .dl,#det36 .dv{display:flex;flex-direction:column;gap:2px;min-width:0}#det36 .dv{align-items:flex-end}
+#det36 .dl b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#det36 .dl small,#det36 .dv small{color:var(--mut);font-size:11px}
+#det36 .ditem{display:flex;gap:12px;align-items:flex-start;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:12px 2px;width:100%;border-radius:0}
+#det36 .ditem:first-of-type{border-top:0}
+#det36 .ditem:hover{background:var(--bg)}
+#det36 .dmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+#det36 .dtop{display:flex;justify-content:space-between;gap:10px}#det36 .dtop b:last-child{white-space:nowrap;font-family:'Red Hat Display',sans-serif}
+#det36 .dmeta{font-size:12px;color:var(--mut)}
+#det36 .st{font-weight:600}#det36 .st.ok{color:#34D399}#det36 .st.wait{color:#FBBF5A}
+#det36 .dfacts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+#det36 .dfacts span{display:flex;flex-direction:column}
+#det36 .dfacts small{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+#det36 .dfoot{display:flex;justify-content:flex-end}
+#det36 .dnote{margin:0;font-size:14px;line-height:1.5}
+#det36 .wk{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;font-size:13px}
+#det36 .wb{display:flex;flex-direction:column;gap:3px}#det36 .wb i{display:block;height:7px;border-radius:5px;min-width:2px}
+#det36 .wk .pv{display:flex;flex-direction:column;align-items:flex-end;font-size:12px}
+#det36 .leg{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center}#det36 .leg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+#det36 .dtwo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#det36 .dline{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}#det36 .dline:first-of-type{border-top:0}
+#det36 .green{color:#34D399}#det36 .red{color:#FF7A6B}#det36 .warn{color:#FBBF5A}
+@media(max-width:720px){
+  #det36{margin:auto 0 0;width:100vw;max-width:100vw;max-height:94vh;border-radius:24px 24px 0 0;border-bottom:0}
+  #det36 .dhead{padding:12px 14px;gap:8px}#det36 .dmonth{order:3;width:100%;justify-content:center}
+  #det36 .dbody{padding:14px}#det36 .dsum{gap:6px}#det36 .dsum>div{padding:10px}#det36 .dsum b{font-size:15px}
+  #det36 .dtwo{grid-template-columns:1fr}
+}
+.private-values #det36 .pv,.private-values #det36 .dsum b{filter:blur(8px)}
+</style><style>/* V3.8 */
+.monthbar38{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.monthbar38 b{font-family:'Red Hat Display',sans-serif;font-size:20px;min-width:220px;text-align:center}
+.kpis36.k4{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:none!important;margin-bottom:14px}
+.fc38{margin-bottom:14px}
+.fcbars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:150px;margin:8px 0 10px}
+.fcbars button{height:100%;border:0!important;background:none!important;box-shadow:none!important;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;border:0;background:none;padding:0;border-radius:12px}
+.fcbars button i{display:block;width:100%;max-width:56px;border-radius:10px 10px 4px 4px;background:color-mix(in srgb,var(--blue) 45%,transparent)}
+.fcbars button.on i{background:var(--blue)}
+.fcbars button b{font-size:12px;white-space:nowrap}.fcbars button small{color:var(--mut);text-transform:capitalize}
+.fcbars button.on small{color:var(--ink);font-weight:700}
+.cacts.top38{margin:0 0 14px}
+.cface .cpaid{font-weight:600;opacity:.95}
+.cline.note span{color:var(--mut);font-size:12px}.cline.note b{text-transform:capitalize}
+.nextinv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.nextinv.wide{grid-template-columns:repeat(5,minmax(0,1fr));margin:12px 0}
+.nextinv button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.nextinv button small{color:var(--mut);font-size:11px;text-transform:capitalize}.nextinv button b{font-size:13px;white-space:nowrap}
+.minicard .mcnext{opacity:.85;font-size:11px}
+.invtop h3 .cst{font-size:11px;vertical-align:middle;margin-left:6px}
+.strow{display:grid;grid-template-columns:52px 1fr auto auto;gap:10px;align-items:center;padding:10px 2px;border-top:1px solid var(--line)}
+.strow:first-of-type{border-top:0}.strow .sd{color:var(--mut);font-size:12px}.strow small{color:var(--mut);font-size:12px;min-width:70px;text-align:right}
+.strow.dim{opacity:.55}
+.acctot{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 10px}.acctot b{font-family:'Red Hat Display',sans-serif;font-size:20px}
+.nawarn{display:flex;gap:8px;align-items:center;width:100%;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid #FBBF5A66;background:#FBBF5A14;color:#FBBF5A;font-weight:600;text-align:left}
+.fmrow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:10px 2px;border-radius:0}
+.fmrow:first-of-type{border-top:0}.fmrow b{text-transform:capitalize}.fmrow small{display:block;color:var(--mut);font-size:12px;margin-top:2px}.fmrow>b{white-space:nowrap}
+.nafix{display:flex;flex-direction:column;gap:8px;max-height:55vh;overflow:auto;margin:10px 0}
+.narow{display:grid!important;grid-template-columns:1fr 160px;gap:10px;align-items:center;margin:0!important;padding:8px 0;border-top:1px solid var(--line)}
+.narow small{display:block;color:var(--mut);font-size:12px}
+.sales38 .sech38{margin:18px 0 10px;display:flex;gap:10px;align-items:baseline}
+.sale38{display:flex;flex-direction:column;gap:10px}
+.sale38 .sh{display:flex;gap:10px;align-items:center}.sale38 .sh small{display:block;color:var(--mut)}
+.sale38 .cattile{width:44px;height:44px;overflow:hidden}.sale38 .cattile img{width:100%;height:100%;object-fit:cover}
+.sale38 .sv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sale38 .sv small{display:block;color:var(--mut);font-size:11px}.sale38 .sv b{font-family:'Red Hat Display',sans-serif;font-size:17px;white-space:nowrap}
+.sale38 .dprog{height:7px;border-radius:9px;background:var(--line);overflow:hidden}.sale38 .dprog i{display:block;height:100%}
+.cst.good{background:#34D39922;color:#34D399}.cst.bad{background:#FF7A6B22;color:#FF7A6B}.cst.info{background:#3D7BFF22;color:#8AB4FF}.cst.warn{background:#FBBF5A22;color:#FBBF5A}
+@media(max-width:720px){
+  .kpis36.k4{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .monthbar38 b{min-width:0;flex:1;font-size:17px}
+  .fcbars{height:120px;gap:6px}.fcbars button b{font-size:10px}
+  .nextinv.wide{grid-template-columns:repeat(3,minmax(0,1fr))}.nextinv.wide button:nth-child(n+4){display:none}
+  .narow{grid-template-columns:1fr}
+  .strow{grid-template-columns:44px 1fr auto}.strow>small{display:none}
+}
+.private-values .pv{filter:blur(8px);user-select:none}
+body.ui36 .fmrow{border:0!important;border-top:1px solid var(--line)!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:11px 2px!important;min-height:0}
+body.ui36 .fmrow:first-of-type{border-top:0!important}
+body.ui36 .fmrow:hover{background:color-mix(in srgb,var(--blue) 6%,transparent)!important}
+.fmrow .grow{min-width:0}.fmrow small{white-space:normal;line-height:1.35}
+body.ui36 .nextinv button{box-shadow:none}
 </style><aside><div class="identity" role="button" tabindex="0" onclick="homeFinance()" onkeydown="if(event.key==='Enter')homeFinance()"><svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><filter id="mqY_b8" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"></feGaussianBlur></filter><linearGradient id="mqY_goldS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A6218"></stop><stop offset=".5" stop-color="#C99A3A"></stop><stop offset="1" stop-color="#7A5512"></stop></linearGradient><radialGradient id="mqY_coin" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF4CC"></stop><stop offset=".5" stop-color="#EBC15A"></stop><stop offset="1" stop-color="#A97A22"></stop></radialGradient><linearGradient id="mqL_bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14204A"></stop><stop offset="1" stop-color="#070C1E"></stop></linearGradient></defs><rect width="240" height="240" rx="56" fill="url(#mqL_bg)"/>
 
 <ellipse cx="120" cy="196" rx="86" ry="10" fill="#000" filter="url(#mqY_b8)"></ellipse>
@@ -1197,6 +1310,220 @@ function qaFull(){let q={...QA};$('qa36').close();edit('tx');let f=$('form').ele
  let row=document.querySelector('header .row');if(row&&!$('eye36')){row.insertAdjacentHTML('afterbegin',`<button id="eye36" class="icon" aria-label="Esconder ou mostrar valores" title="Esconder ou mostrar valores" onclick="togglePrivacy()">${ico('eye',20)}</button>`)}
  let fl=document.createElement('link');fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700;800;900&family=Red+Hat+Text:wght@400;500;600;700&display=swap';document.head.append(fl);
  document.body.classList.add('ui36');}
+
+/* ===== V3.8 — detalhes de Entradas, Saídas e Sobra ===== */
+var det36={tab:'in',by:'',st:'all',q:'',m:''};
+function det36Via(t){let c=t.card&&s.cards.find(x=>x.id===t.card);if(c)return c.name;let a=t.account&&s.accounts.find(x=>x.id===t.account);if(a)return a.name;return method(t)}
+function det36Origin(t){if(t.clientId){let c=(s.clients||[]).find(x=>x.id===t.clientId);if(c)return c.name}return t.name||'Sem nome'}
+function det36Status(t){let c=t.card&&s.cards.find(x=>x.id===t.card);
+  if(c){let mo=t.month||billMonth(t,c),ok=due(t.card,mo)>0&&paid(t.card,mo)>=due(t.card,mo)-.005;return ok?['fatura paga','ok']:['na fatura de '+monthLabel(mo).split(' ')[0],'wait']}
+  if(t.status==='Pago')return [t.type==='Receita'?'recebido':'pago','ok'];return [t.type==='Receita'?'a receber':'a pagar','wait']}
+function det36Done(t){return det36Status(t)[1]==='ok'}
+function det36Resales(m){if($('scope').value==='MESQ FILMS')return [];
+  return invData().flatMap(r=>invPayments(r).filter(p=>(p.month||String(p.date||'').slice(0,7))===m).map(p=>({...p,r})))}
+function det36Rows(m,tab){let ts=all().filter(scoped).filter(t=>t.month===m);
+  return tab==='in'?ts.filter(t=>t.type==='Receita'&&+t.value):ts.filter(t=>t.type==='Despesa'&&t.wallet!=='VR'&&+t.value)}
+const DET36_BY={in:[['origem','De onde'],['banco','Para qual banco'],['cat','Categoria'],['pessoa','Pessoa']],out:[['cat','Categoria'],['banco','Cartão ou conta'],['pessoa','Pessoa'],['origem','Onde comprou']]};
+function det36Key(t,by){return by==='banco'?det36Via(t):by==='cat'?(t.cat||UNCLASS):by==='pessoa'?(t.owner||'—'):det36Origin(t)}
+function det36Open(tab){det36.tab=tab;det36.by=DET36_BY[tab]?DET36_BY[tab][0][0]:'';det36.st='all';det36.q='';det36.m=$('month').value;
+  let d=$('det36');if(!d){d=document.createElement('dialog');d.id='det36';d.addEventListener('click',e=>{if(e.target===d)d.close()});document.body.append(d);
+    $('modal')?.addEventListener('close',()=>{if($('det36')?.open)setTimeout(det36Paint,0)})}
+  det36Paint();if(!d.open)d.showModal()}
+function det36Set(k,v){det36[k]=v;det36Paint()}
+function det36Month(n){det36.m=shift(det36.m,n);det36Paint()}
+function det36Bars(groups,tot,col){let mx=Math.max(...groups.map(g=>g[1]),1);
+  window.__dg=groups;return groups.map(([k,v,n,dn],i)=>`<button class="dbar" title="Mostrar só estes" onclick="det36Set('q',__dg[${i}][0])"><span class="dl"><b>${esc(k)}</b><small>${n} ${n>1?'lançamentos':'lançamento'}${dn<n?` · ${n-dn} pendente${n-dn>1?'s':''}`:''}</small></span><span class="dv"><b class="pv">${money(v)}</b><small>${tot?Math.round(v/tot*100):0}%</small></span><i style="width:${v/mx*100}%;background:${col}"></i></button>`).join('')}
+function det36Paint(){let d=$('det36');if(!d)return;let m=det36.m,tab=det36.tab,inn=tab==='in',lbl=monthLabel(m);
+  let head=`<div class="dhead"><div class="dtabs">${[['in','Entradas'],['out','Saídas'],['net','Sobra']].map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="det36Set('tab','${k}');det36.by=(DET36_BY['${k}']||[[''] ])[0][0];det36.q='';det36.st='all';det36Paint()">${l}</button>`).join('')}</div>
+    <div class="dmonth"><button class="icon" aria-label="Mês anterior" onclick="det36Month(-1)">‹</button><span>${lbl}</span><button class="icon" aria-label="Próximo mês" onclick="det36Month(1)">›</button></div>
+    <button class="icon dclose" aria-label="Fechar" onclick="$('det36').close()">✕</button></div>`;
+  if(tab==='net'){d.innerHTML=head+det36Net(m);applyPrivacy?.();return}
+  let all_=det36Rows(m,tab),res=inn?det36Resales(m):[],tot=sum(all_),done=sum(all_.filter(det36Done)),pend=tot-done,
+    col=inn?'#34D399':'#FF8A7A';
+  let rows=all_.filter(t=>det36.st==='all'||(det36.st==='ok')===det36Done(t));
+  let q=det36.q.trim().toLowerCase();
+  if(q)rows=rows.filter(t=>[t.name,t.cat,det36Via(t),det36Origin(t),t.owner,t.notes].some(x=>String(x||'').toLowerCase().includes(q)));
+  let gm={};for(const t of rows){let k=det36Key(t,det36.by);(gm[k]??=[k,0,0,0]);gm[k][1]+=+t.value;gm[k][2]++;if(det36Done(t))gm[k][3]++}
+  let groups=Object.values(gm).sort((a,b)=>b[1]-a[1]),rtot=sum(rows);
+  let sumHtml=`<div class="dsum"><div><small>Total de ${inn?'entradas':'saídas'}</small><b class="pv ${inn?'green':''}">${money(tot)}</b></div>
+    <div><small>${inn?'Já recebido':'Já pago'}</small><b class="pv">${money(done)}</b></div>
+    <div><small>${inn?'A receber':'A pagar'}</small><b class="pv ${pend>0?'warn':''}">${money(pend)}</b></div></div>
+    <div class="dprog"><i style="width:${tot?done/tot*100:0}%;background:${col}"></i></div>`;
+  let filt=`<div class="dfilt"><div class="seg">${[['all','Todos'],['ok',inn?'Recebidos':'Pagos'],['wait',inn?'A receber':'A pagar']].map(([k,l])=>`<button class="${det36.st===k?'on':''}" onclick="det36Set('st','${k}')">${l}</button>`).join('')}</div>
+    <input id="det36q" type="search" placeholder="Buscar nome, banco, categoria…" value="${esc(det36.q)}" oninput="det36.q=this.value;clearTimeout(window.__dq);window.__dq=setTimeout(()=>{det36Paint();let i=$('det36q');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)"></div>`;
+  let byHtml=`<div class="dsec"><div class="dsech"><h3>Agrupar por</h3><div class="chips">${DET36_BY[tab].map(([k,l])=>`<button class="chip ${det36.by===k?'on':''}" onclick="det36Set('by','${k}')">${l}</button>`).join('')}</div></div>
+    ${groups.length?det36Bars(groups,rtot,col):'<p class="muted">Nada encontrado com esses filtros.</p>'}</div>`;
+  let list=rows.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(t=>{let [st,k]=det36Status(t),part=t.part&&t.parts>1?`${t.part}/${t.parts}`:(+t.parts>1?`${t.parts}x`:'');
+    let facts=inn?[['De onde',det36Origin(t)],['Para qual banco',det36Via(t)],['Categoria',t.cat],['Pessoa',t.owner],['Área',t.scope]]
+                 :[['Pagamento',det36Via(t)+(part?' · parcela '+part:'')],['Categoria',t.cat],['Pessoa',t.owner],['Área',t.scope]];
+    if(t.clientDueDate)facts.push(['Vencimento',new Date(t.clientDueDate+'T12:00').toLocaleDateString('pt-BR')]);
+    if(t.notes)facts.push(['Observação',t.notes]);
+    return `<button class="ditem" onclick="edit('tx','${t.id}')">${catTile(t.cat)}<span class="dmain"><span class="dtop"><b>${esc(t.name)}</b><b class="pv ${inn?'green':''}">${(+t.value<0)!==inn?'+ ':'− '}${money(Math.abs(t.value))}</b></span>
+      <span class="dmeta">${new Date(t.date+'T12:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})} · <span class="st ${k}">${st}</span></span>
+      <span class="dfacts">${facts.filter(f=>f[1]).map(([a,b])=>`<span><small>${a}</small>${esc(b)}</span>`).join('')}</span></span></button>`}).join('');
+  let resHtml=res.length&&!q&&det36.st!=='wait'?`<div class="dsec"><div class="dsech"><h3>Também recebido: vendas parceladas</h3><small class="muted">Fica fora do total acima</small></div>${res.map(p=>{let a=p.account&&s.accounts.find(x=>x.id===p.account);
+      return `<button class="ditem" onclick="go('INVESTIMENTOS');$('det36').close()">${catTile('Investimentos')}<span class="dmain"><span class="dtop"><b>${esc(p.r.product)} · ${esc(invBuyer(p.r))}</b><b class="pv green">+ ${money(p.value)}</b></span>
+      <span class="dmeta">${p.date?new Date(p.date+'T12:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}):''} · <span class="st ok">recebido</span></span>
+      <span class="dfacts"><span><small>Para qual banco</small>${esc(a?a.name:'Não informado')}</span><span><small>Venda</small>${money(invReceived(p.r))} de ${money(p.r.price)}</span></span></span></button>`}).join('')}</div>`:'';
+  d.innerHTML=head+`<div class="dbody">${sumHtml}${filt}${byHtml}<div class="dsec"><div class="dsech"><h3>${rows.length} ${rows.length===1?'lançamento':'lançamentos'}${q?` com “${esc(det36.q)}”`:''}</h3>${q?`<button class="chip" onclick="det36Set('q','')">Limpar busca ✕</button>`:''}</div>${list||'<p class="muted">Nenhum lançamento.</p>'}</div>${resHtml}
+    <div class="dfoot"><button class="primary" onclick="$('det36').close();qa({type:'${inn?'Receita':'Despesa'}'})">＋ ${inn?'Nova entrada':'Nova saída'}</button></div></div>`;
+  applyPrivacy?.()}
+function det36Net(m){let ins=det36Rows(m,'in'),outs=det36Rows(m,'out'),ti=sum(ins),to=sum(outs),net=ti-to,
+    card=sum(outs.filter(t=>t.card)),acct=to-card,last=new Date(+m.slice(0,4),+m.slice(5),0).getDate(),
+    weeks=[[1,7],[8,14],[15,21],[22,28],[29,last]].filter(([a])=>a<=last).map(([a,b])=>{let f=t=>{let dd=+String(t.date).slice(8,10),sm=String(t.date).slice(0,7)===m;return sm?dd>=a&&dd<=b:(a===1)};return [a,b,sum(ins.filter(f)),sum(outs.filter(f))]}),
+    mx=Math.max(1,...weeks.flatMap(w=>[w[2],w[3]])),
+    topOut=Object.entries(outs.reduce((o,t)=>(o[t.cat||UNCLASS]=(o[t.cat||UNCLASS]||0)+ +t.value,o),{})).sort((a,b)=>b[1]-a[1]).slice(0,5),
+    topIn=Object.entries(ins.reduce((o,t)=>{let k=det36Origin(t);o[k]=(o[k]||0)+ +t.value;return o},{})).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  return `<div class="dbody"><div class="dsum"><div><small>Entradas</small><b class="pv green">${money(ti)}</b></div><div><small>Saídas</small><b class="pv">${money(to)}</b></div><div><small>${net>=0?'Sobrou':'Faltou'}</small><b class="pv ${net<0?'red':'green'}">${money(Math.abs(net))}</b></div></div>
+    <p class="muted dnote">${ti>0?(net>=0?`Você guardou ${Math.round(net/ti*100)}% do que entrou.`:`As saídas passaram as entradas em ${Math.round(-net/ti*100)}%.`):'Nenhuma entrada registrada neste mês.'} ${to?`Das saídas, ${pv(card)} foram no cartão e ${pv(acct)} saíram direto das contas.`:''}</p>
+    <div class="dsec"><div class="dsech"><h3>Semana a semana</h3><span class="leg"><i style="background:#34D399"></i>Entradas <i style="background:#FF8A7A"></i>Saídas</span></div>
+    ${weeks.map(([a,b,i,o])=>`<div class="wk"><span>${a}–${b}</span><div class="wb"><i style="width:${i/mx*100}%;background:#34D399"></i><i style="width:${o/mx*100}%;background:#FF8A7A"></i></div><span class="pv"><b class="green">+${money(i)}</b><b>−${money(o)}</b></span></div>`).join('')}</div>
+    <div class="dtwo"><div class="dsec"><div class="dsech"><h3>De onde veio</h3><button class="chip" onclick="det36Set('tab','in');det36.by='origem';det36Paint()">Ver entradas ›</button></div>${topIn.map(([k,v])=>`<div class="dline"><span>${esc(k)}</span><b class="pv green">${money(v)}</b></div>`).join('')||'<p class="muted">—</p>'}</div>
+    <div class="dsec"><div class="dsech"><h3>Para onde foi</h3><button class="chip" onclick="det36Set('tab','out');det36.by='cat';det36Paint()">Ver saídas ›</button></div>${topOut.map(([k,v])=>`<div class="dline"><span>${esc(k)}</span><b class="pv">${money(v)}</b></div>`).join('')||'<p class="muted">—</p>'}</div></div></div>`}
+(function(){let h=home36;home36=function(m,ts){let x=h(m,ts);
+  return x.replace(/<div class="box kpi"><small>(Entradas|Saídas|Sobra do mês)<\/small>/g,(_,l)=>`<div class="box kpi click36" role="button" tabindex="0" title="Ver detalhes" onclick="det36Open('${l==='Entradas'?'in':l==='Saídas'?'out':'net'}')" onkeydown="if(event.key==='Enter')this.click()"><small>${l}<span class="more">Detalhes ›</span></small>`)}})();
+
+/* ===== V3.8 — desempenho: cálculo das parcelas guardado enquanto nada muda ===== */
+var C38=null;
+function allDirty(){C38=null}
+(function(){
+  const _all=all,_bankEntries=bankEntries;
+  all=function(){if(C38)return C38.list;C38={list:_all()};queueMicrotask(allDirty);return C38.list};
+  window.dueIdx=function(){all();if(!C38.due){let m=new Map();for(const t of C38.list)if(t.card&&t.type==='Despesa'){let k=t.card+'|'+t.month;m.set(k,(m.get(k)||0)+(+t.value||0))}C38.due=m}return C38.due};
+  due=function(c,m){return Math.round((dueIdx().get(c+'|'+m)||0)*100)/100};
+  bankEntries=function(){all();return C38.bank||(C38.bank=_bankEntries())};
+  // qualquer mudança nos dados limpa o cálculo guardado
+  for(const f of ['save','syncCardStatus','autoDebitRun','syApply','bankInit','prepare36']){
+    if(typeof window[f]!=='function')continue;const o=window[f];
+    window[f]=function(){allDirty();try{return o.apply(this,arguments)}finally{allDirty()}}}
+  const _render=render;render=function(){allDirty();return _render.apply(this,arguments)};
+})();
+
+/* ===== V3.8 — contas: todo lançamento pago desconta do banco ===== */
+function accDefault38(scope){let sc=scope||($('scope').value==='Todos'?'Família':$('scope').value);
+  for(let i=s.tx.length-1;i>=0;i--){let t=s.tx[i];if(!t.card&&t.account&&t.wallet!=='VR'&&(t.scope||'Família')===sc&&s.accounts.some(a=>a.id===t.account))return t.account}
+  return (s.accounts.find(a=>(a.scope||'Família')===sc&&a.configured)||s.accounts.find(a=>(a.scope||'Família')===sc)||s.accounts[0])?.id||''}
+function accOpen38(){return s.accounts.map(a=>a.openingDate).filter(Boolean).sort()[0]||now()}
+function noAcc38(){let from=accOpen38();return s.tx.filter(t=>!t.card&&!t.account&&!t.recurring&&t.wallet!=='VR'&&(t.type==='Despesa'||t.type==='Receita')&&+t.value>0&&t.status==='Pago'&&String(t.date)>=from)}
+function noAccFix38(){let rows=noAcc38();if(!rows.length)return toast('Todos os lançamentos pagos já estão ligados a uma conta.');
+  let opts=id=>s.accounts.map(a=>`<option value="${a.id}" ${a.id===id?'selected':''}>${esc(a.name)}</option>`).join('');
+  clientDialog('Escolha o banco de cada lançamento',`<p class="muted">Estes lançamentos estão como pagos, mas sem banco, então não descontam de nenhum saldo. Já deixei sugerido o banco mais usado.</p>
+   <div class="nafix">${rows.map(t=>`<label class="narow"><span><b>${esc(t.name)}</b><small>${dmy(t.date)} · ${t.type==='Receita'?'+':'−'} ${money(t.value)} · ${esc(t.scope||'')}</small></span><select name="${t.id}"><option value="">Deixar sem banco</option>${opts(accDefault38(t.scope))}</select></label>`).join('')}</div>`,
+   f=>{for(const [id,acc] of f){let t=s.tx.find(x=>x.id===id);if(t&&acc){t.account=acc;let a=s.accounts.find(x=>x.id===acc);if(!t.wallet||t.wallet==='Não informado'||t.wallet==='Crédito')t.wallet=/dinheiro|esp[eé]cie/i.test(a?.name||'')?'Dinheiro em espécie':'Pix'}}})}
+(function(){const _edit=edit;edit=function(k,id){let r=_edit.apply(this,arguments);
+  if(k==='tx'){let f=$('form').elements;if(f.account){let fix=()=>{let credit=f.wallet?.value==='Crédito'||f.card?.value,vr=f.wallet?.value==='VR';
+      f.account.closest('label').hidden=!!(credit||vr);if(credit||vr)f.account.value='';else if(!f.account.value&&!id)f.account.value=accDefault38(f.scope?.value)};
+    fix();f.wallet?.addEventListener('change',fix);f.card?.addEventListener('change',fix);f.scope?.addEventListener('change',()=>{if(!id){f.account.value='';fix()}});
+    let lb=f.account.closest('label');if(lb&&lb.firstChild?.nodeType===3)lb.firstChild.textContent='Conta (de onde sai ou para onde vai o dinheiro)'}}
+  return r}})();
+// extrato da conta, mais claro
+bankStatement=function(id,mo){let a=s.accounts.find(x=>x.id===id);if(!a)return;mo=mo||$('month').value;let today=now(),open=a.openingDate||today,bal=+a.value||0,
+  ents=_bankAll38().filter(t=>t.account===id),run=bal,live=ents.filter(t=>t.date>=open&&t.date<=today).sort((x,y)=>x.date.localeCompare(y.date)).map(t=>({...t,bal:run+=t.value})),
+  inMo=live.filter(t=>t.date.slice(0,7)===mo).reverse(),before=ents.filter(t=>t.date<open&&t.date.slice(0,7)===mo),later=ents.filter(t=>t.date>today&&t.date.slice(0,7)===mo),
+  pend=all().filter(t=>!t.card&&t.account===id&&t.status!=='Pago'&&t.wallet!=='VR'&&t.month===mo),
+  col=brandColor(a.name),row=(t,cls='',extra='')=>`<div class="strow ${cls}"><span class="sd">${dmy(t.date).slice(0,5)}</span><span class="grow">${esc(t.name)}${extra}</span><b class="pv ${t.value>=0?'green':''}">${t.value>=0?'+ ':'− '}${money(Math.abs(t.value))}</b>${t.bal!=null?`<small class="pv">${money(t.bal)}</small>`:'<small></small>'}</div>`,
+  nav=n=>`bankStatement('${id}','${shift(mo,n)}')`;page='Visão geral';
+  $('content').innerHTML=`<div class="inv36 st38"><div class="row"><button onclick="go('Visão geral')">${ico('left',16,2)} Início</button></div>
+  <section class="box invhead" style="--cc:${col}"><div class="invtop"><span class="cattile" style="width:44px;height:44px;background:${col};color:#fff">${ico('bank',22)}</span><div class="grow"><h3>${esc(a.name)}</h3><small>${a.configured?`saldo inicial ${money(+a.value||0)} em ${dmy(open)}`:'saldo inicial ainda não definido'}</small></div>
+  <div class="monthnav"><button class="icon" aria-label="Mês anterior" onclick="${nav(-1)}">${ico('left',18,2)}</button><b>${monthLabel(mo)}</b><button class="icon" aria-label="Próximo mês" onclick="${nav(1)}">${ico('chev',18,2)}</button></div></div>
+  <div class="kpis36"><div class="kpi"><small>Saldo de hoje</small><b class="pv">${money(bankBalance(a))}</b></div><div class="kpi"><small>Entrou no mês</small><b class="pv green">${money(sum(inMo.filter(t=>t.value>0),t=>t.value))}</b></div><div class="kpi"><small>Saiu no mês</small><b class="pv">${money(-sum(inMo.filter(t=>t.value<0),t=>t.value))}</b></div></div>
+  <div class="cacts"><button class="primary" onclick="qa({pay:'acc:${id}',payTouched:true})">＋ Lançar nesta conta</button><button onclick="bankSetup('${id}')">${a.configured?'Corrigir saldo inicial':'Definir saldo inicial'}</button><button onclick="bankTransfer()">Transferir</button></div></section>
+  ${pend.length?`<section class="box"><div class="hd"><h3>A pagar ou receber nesta conta</h3><small class="muted">ainda não mexem no saldo</small></div>${pend.map(t=>`<div class="strow"><span class="sd">${dmy(t.date).slice(0,5)}</span><span class="grow">${esc(t.name)}</span><b class="pv">${t.type==='Receita'?'+ ':'− '}${money(t.value)}</b><button class="icon" title="Marcar como pago" onclick="${t.recurring?`edit('tx','${t.id}')`:`txPaid36('${t.id}')`}">${ico('check',16,2.2)}</button></div>`).join('')}</section>`:''}
+  <section class="box"><div class="hd"><h3>Movimentações</h3><small class="muted">saldo após cada uma</small></div>${inMo.map(t=>row(t)).join('')||'<p class="muted">Nada neste mês.</p>'}</section>
+  ${later.length?`<section class="box"><div class="hd"><h3>Agendado para depois de hoje</h3><small class="muted">entra no saldo na data</small></div>${later.map(t=>row(t,'dim')).join('')}</section>`:''}
+  ${before.length?`<section class="box"><div class="hd"><h3>Antes do saldo inicial (${dmy(open).slice(0,5)})</h3><small class="muted">já estão dentro do saldo inicial, por isso não descontam de novo</small></div>${before.map(t=>row(t,'dim')).join('')}<p class="muted">Se o saldo inicial que você colocou é de antes dessas compras, toque em “Corrigir saldo inicial” e mude a data para o dia certo.</p></section>`:''}</div>`;applyPrivacy()};
+function _bankAll38(){return bankEntries()}
+
+/* ===== V3.8 — cartões: fechamento, valor pago visível, meses e previsão ===== */
+billMonth=function(t,c){let m=String(t.date).slice(0,7);if(+String(t.date).slice(8,10)>=+c.close)m=shift(m,1);if(+c.due<=+c.close)m=shift(m,1);return m};
+var CM38='';
+function cardOpenMonth38(c){return billMonth({date:now()},c)}
+function cardInfo38(c,m){let tot=due(c.id,m),pays=s.pay.filter(p=>p.card===c.id&&p.month===m),pd=sum(pays),left=Math.max(0,Math.round((tot-pd)*100)/100),dd=day(m,c.due),
+  closeDate=+c.due<=+c.close?day(shift(m,-1),c.close):day(m,c.close),today=now(),last=pays.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).at(-1),
+  st=tot<=0?['sem compras','muted']:left<.005?['paga','good']:today>dd?['atrasada','bad']:today>=closeDate?['fechada · vence '+dmy(dd).slice(0,5),'warn']:['aberta · fecha '+dmy(closeDate).slice(0,5),'info'];
+  return {tot,pd,left,dd,closeDate,st,last,pays}}
+function payWho38(p){return p?`${p.date?dmy(p.date).slice(0,5):''}${p.account?' · '+esc(s.accounts.find(a=>a.id===p.account)?.name||''):''}`:''}
+function cardsMonth38(n){CM38=n==='now'?now().slice(0,7):shift(CM38,n);render()}
+cards36=function(){let cs=s.cards.filter(scoped),m=CM38||(CM38=now().slice(0,7)),cur=now().slice(0,7);
+  let info=cs.map(c=>({c,...cardInfo38(c,m)})),tot=sum(info,x=>x.tot),pd=sum(info,x=>Math.min(x.pd,x.tot)),left=sum(info,x=>x.left),av=sum(cs.filter(c=>+c.limit>0),c=>Math.max(0,available(c)));
+  let fm=Array.from({length:6},(_,i)=>shift(cur,i)),fv=fm.map(mo=>sum(cs,c=>due(c.id,mo))),mx=Math.max(1,...fv),f3=fv.slice(0,3).reduce((x,y)=>x+y,0),cmp=v=>v>=1000?(v/1000).toFixed(1).replace('.',',').replace(',0','')+' mil':money(v).replace(',00','');
+  let fc=`<section class="box fc38"><div class="hd"><h3>Previsão das faturas</h3><small class="muted">soma de todos os cartões, com parcelas e assinaturas</small></div><div class="fcbars">${fm.map((mo,i)=>`<button class="${mo===m?'on':''}" onclick="CM38='${mo}';render()"><b class="pv" title="${money(fv[i])}">${cmp(fv[i])}</b><i style="height:${Math.max(4,fv[i]/mx*100)}%"></i><small>${monthLabel(mo).split(' ')[0].slice(0,3)}</small></button>`).join('')}</div>
+    <p class="muted">Nos próximos 3 meses: <b class="pv">${money(f3)}</b> em faturas · média de <b class="pv">${money(f3/3)}</b> por mês.</p></section>`;
+  return `<div class="cards36"><div class="monthbar38"><button class="icon" aria-label="Mês anterior" onclick="cardsMonth38(-1)">${ico('left',18,2)}</button><b>Faturas de ${monthLabel(m)}</b><button class="icon" aria-label="Próximo mês" onclick="cardsMonth38(1)">${ico('chev',18,2)}</button>${m!==cur?`<button class="lnk" onclick="cardsMonth38('now')">Voltar para este mês</button>`:''}</div>
+  <div class="kpis36 k4"><div class="box kpi"><small>Total das faturas</small><b class="pv">${money(tot)}</b></div><div class="box kpi"><small>Já pago</small><b class="pv green">${money(pd)}</b></div><div class="box kpi"><small>Em aberto</small><b class="pv ${left>0?'warn':''}">${money(left)}</b></div><div class="box kpi"><small>Limite livre somado</small><b class="pv">${money(av)}</b></div></div>
+  ${fc}
+  <div class="cacts top38"><button class="primary" onclick="qa()">${ico('plus',18,2.2)} Nova compra no cartão</button><button onclick="edit('cards')">＋ Adicionar cartão</button></div>
+  <div class="cgrid36">${info.sort((a,b)=>b.left-a.left||b.tot-a.tot).map(({c,tot,pd,left,dd,closeDate,st,last})=>{let col=brandColor(c.name),lim=+c.limit||0,a=available(c),used=lim>0?Math.min(100,Math.max(0,(lim-a)/lim*100)):0,om=cardOpenMonth38(c),nx=[1,2,3].map(i=>shift(m,i));
+    return `<article class="ccard36"><div class="cface" style="background:${col}"><div class="cf1"><b>${esc(c.name)}</b><span class="cst ${st[1]}">${st[0]}</span></div><small>Fatura de ${monthLabel(m).split(' ')[0]}</small><div class="cval pv">${money(tot)}</div>
+      <small class="cpaid">${tot<=0?'Nenhuma compra nesta fatura':left<.005?`✓ Paga ${payWho38(last)}`:pd>0?`Pago ${money(pd)} · falta ${money(left)}`:'Nada pago ainda'}</small>
+      ${lim>0?`<div class="mcbar"><i style="width:${used}%"></i></div><small>${pv(Math.max(0,a))} livres de ${pv(lim)}</small>`:'<small>Limite não informado</small>'}</div>
+    <div class="cbody"><div class="cline"><span>Fecha</span><b>${dmy(closeDate)}</b></div><div class="cline"><span>Vence</span><b>${dmy(dd)}</b></div>
+      <div class="cline note"><span>Compras de hoje entram na fatura de</span><b>${monthLabel(om).split(' ')[0]}</b></div>
+      <div class="nextinv">${nx.map(mo=>`<button onclick="CM38='${mo}';render()"><small>${monthLabel(mo).split(' ')[0].slice(0,3)}</small><b class="pv">${money(due(c.id,mo))}</b></button>`).join('')}</div>
+      <div class="cacts"><button class="primary" onclick="invoice('${c.id}','${m}')">Ver fatura</button>${tot>0?(left>.005?`<button onclick="payBill36('${c.id}','${m}')">Pagar</button>`:`<button onclick="unpay36('${c.id}','${m}')">Desfazer pagamento</button>`):''}<button onclick="qa({card:'${c.id}'})" aria-label="Nova compra neste cartão">＋ Compra</button></div></div></article>`}).join('')}</div></div>`};
+invoice=function(id,mo){let c=s.cards.find(x=>x.id===id);if(!c)return;let m=mo||CM38||cardOpenMonth38(c),{tot,pd,left,dd,closeDate,st,pays}=cardInfo38(c,m),col=brandColor(c.name),
+  rows=all().filter(t=>t.card===id&&t.month===m).sort((a,b)=>b.date.localeCompare(a.date)),nav=n=>`invoice('${id}','${shift(m,n)}')`;CM38=m;
+  page='Cartões';$('content').innerHTML=`<div class="inv36"><div class="row"><button onclick="go('Cartões')">${ico('left',16,2)} Cartões</button></div>
+  <section class="box invhead" style="--cc:${col}"><div class="invtop"><span class="cattile" style="width:44px;height:44px;background:${col};color:#fff">${ico('card',22)}</span><div class="grow"><h3>${esc(c.name)} <span class="cst ${st[1]}">${st[0]}</span></h3><small>fecha ${dmy(closeDate)} · vence ${dmy(dd)}</small></div>
+  <div class="monthnav"><button class="icon" aria-label="Fatura anterior" onclick="${nav(-1)}">${ico('left',18,2)}</button><b>${monthLabel(m)}</b><button class="icon" aria-label="Próxima fatura" onclick="${nav(1)}">${ico('chev',18,2)}</button></div></div>
+  <div class="kpis36"><div class="kpi"><small>Total da fatura</small><b class="pv">${money(tot)}</b></div><div class="kpi"><small>Pago</small><b class="pv green">${money(pd)}</b></div><div class="kpi"><small>Em aberto</small><b class="pv ${left>0?'warn':''}">${money(left)}</b></div></div>
+  <div class="nextinv wide">${[-1,1,2,3,4].map(i=>shift(m,i)).map(mo=>`<button onclick="invoice('${id}','${mo}')"><small>${monthLabel(mo).split(' ')[0].slice(0,3)}</small><b class="pv">${money(due(id,mo))}</b></button>`).join('')}</div>
+  <div class="cacts">${left>.005?`<button class="primary" onclick="payBill36('${id}','${m}')">Pagar fatura</button>`:tot>0?`<button onclick="unpay36('${id}','${m}')">Desfazer pagamento</button>`:''}<button onclick="edit('pay',null,'${id}')">Pagamento parcial</button><button onclick="qa({card:'${id}'})">＋ Compra</button><button onclick="cardStatement('${id}')">Extrato completo</button></div></section>
+  ${pays.length?`<section class="box"><div class="hd"><h3>Pagamentos desta fatura</h3></div>${pays.map(p=>`<div class="strow"><span class="sd">${p.date?dmy(p.date).slice(0,5):'—'}</span><span class="grow">Pago com ${esc(s.accounts.find(a=>a.id===p.account)?.name||'conta não informada')}</span><b class="pv green">${money(p.value)}</b><button class="icon" aria-label="Excluir pagamento" onclick="remove('pay','${p.id}')">${ico('trash',16,2)}</button></div>`).join('')}</section>`:''}
+  <section class="box"><div class="hd"><h3>Compras desta fatura</h3><small class="muted">${rows.length} ${rows.length===1?'item':'itens'}</small></div>${txList36(rows)}</section></div>`;applyPrivacy()};
+// pagar fatura: o pagamento fica com o mês certo e o valor continua visível
+(function(){const _p=payBill36;payBill36=function(id,mo,acc){return _p.call(this,id,mo||CM38||cardOpenMonth38(s.cards.find(c=>c.id===id)),acc)}})();
+miniCard36=function(c,m){let mo=m,{tot,left,st,dd}=cardInfo38(c,mo),col=brandColor(c.name),om=cardOpenMonth38(c),nv=om!==mo?due(c.id,om):0;
+  return `<button class="minicard" style="background:${col}" onclick="invoice('${c.id}','${mo}')"><span class="mc1"><b>${esc(c.name)}</b><small>${tot>0&&left<.005?'✓ paga':'vence '+dmy(dd).slice(0,5)}</small></span><span class="mcv pv">${money(tot>0&&left<.005?tot:left)}</span><small>${tot>0&&left<.005?'fatura de '+monthLabel(mo).split(' ')[0]+' paga':left>0&&left<tot?'falta pagar · total '+money(tot):'fatura de '+monthLabel(mo).split(' ')[0]}</small>${nv>0?`<small class="mcnext">próxima (${monthLabel(om).split(' ')[0].slice(0,3)}): ${money(nv)}</small>`:''}</button>`};
+// dica no lançamento rápido
+(function(){const _h=qaHint;qaHint=function(){_h();let el=$('qaHint');if(!el)return;
+  if(QA.pay?.startsWith('acc:')){let a=s.accounts.find(x=>x.id===QA.pay.slice(4));if(a){let msg=QA.pending?`Fica <b>a pagar</b>: só desconta de ${esc(a.name)} quando você marcar como pago.`:a.openingDate&&QA.date<a.openingDate?`⚠ Data antes do saldo inicial de ${esc(a.name)} (${dmy(a.openingDate).slice(0,5)}): não muda o saldo.`:QA.date>now()?`Desconta de ${esc(a.name)} no dia ${dmy(QA.date).slice(0,5)}.`:`${QA.type==='Receita'?'Entra em':'Sai de'} <b>${esc(a.name)}</b> agora${a.configured?` · saldo fica ${money(bankBalance(a)+(QA.type==='Receita'?1:-1)*(qaNum(QA.value)||0))}`:''}.`;el.innerHTML+=(el.innerHTML?' · ':'')+msg}}}})();
+
+/* ===== V3.8 — clientes de vendas (PS4, PS5, iPhone…) ===== */
+PAGE_LABEL['INVESTIMENTOS']='Reserva e metas';PAGE_LABEL['Vendas']='Vendas';
+AREAS[1].pages.push('Vendas');
+function sales38(){let rows=invData(),m=now().slice(0,7),sold=rows.filter(r=>+r.price>0),tot=sum(sold,r=>+r.price),rec=sum(sold,invReceived),left=Math.max(0,tot-rec),
+    recMo=sum(rows.flatMap(invPayments).filter(p=>String(p.month||p.date).slice(0,7)===m));
+  let card=r=>{let got=invReceived(r),lf=Math.max(0,r.price-got),pct=r.price>0?Math.min(100,got/r.price*100):0,sch=r.first?invSchedule(r):[],paidN=0,acc=0;for(const x of sch){acc+=x.value;if(got>=acc-.005)paidN++}
+      let nextP=sch[paidN],late=nextP&&nextP.date<now();
+      return `<article class="box sale38"><div class="sh"><span class="cattile" style="background:color-mix(in srgb,#E879F9 22%,transparent);color:#E879F9">${r.photoData||r.image?`<img src="${esc(r.photoData||r.image)}" alt="">`:ico('card',20)}</span><div class="grow"><b>${esc(r.product)}</b><small>${esc(invBuyer(r))}${r.parts>1?` · ${r.parts}x`:''}</small></div><span class="cst ${lf<.005?'good':late?'bad':'info'}">${lf<.005?'quitado':late?'parcela atrasada':'em dia'}</span></div>
+        <div class="sv"><div><small>Vendido por</small><b class="pv">${money(r.price)}</b></div><div><small>Recebido</small><b class="pv green">${money(got)}</b></div><div><small>Falta</small><b class="pv ${lf>0?'warn':''}">${money(lf)}</b></div></div>
+        <div class="dprog"><i style="width:${pct}%;background:#34D399"></i></div>
+        <small class="muted">${lf<.005?'Tudo recebido.':nextP?`Próxima parcela: ${money(nextP.value)} em ${dmy(nextP.date)} · ${paidN} de ${sch.length} pagas`:''}</small>
+        <div class="cacts">${lf>.005?`<button class="primary" onclick="qa({type:'Cliente',cli:'res:${r.id}',value:'${String(Math.min(lf,nextP?.value||lf).toFixed(2)).replace('.',',')}'})">Registrar recebimento</button>`:''}<button onclick="invSaleEdit('${r.id}')">Editar venda</button>${invPayments(r).length?`<button onclick="sale38Hist('${r.id}')">Recebimentos (${invPayments(r).length})</button>`:''}</div></article>`};
+  let byBuyer=s.buyers.map(b=>({b,rr:rows.filter(r=>r.buyer===b.id)})).filter(x=>x.rr.length),none=rows.filter(r=>!s.buyers.some(b=>b.id===r.buyer));
+  return `<div class="sales38"><div class="kpis36 k4"><div class="box kpi"><small>Total vendido</small><b class="pv">${money(tot)}</b></div><div class="box kpi"><small>Já recebido</small><b class="pv green">${money(rec)}</b></div><div class="box kpi"><small>Falta receber</small><b class="pv warn">${money(left)}</b></div><div class="box kpi"><small>Recebido este mês</small><b class="pv">${money(recMo)}</b></div></div>
+    <div class="cacts top38"><button class="primary" onclick="invSaleEdit(null)">＋ Nova venda</button><button onclick="invBuyerEdit()">＋ Cliente</button><button onclick="sale38Import()">Trazer vendas de um backup</button></div>
+    ${rows.length?'':`<section class="box"><p>Nenhuma venda aqui ainda. Se elas estavam no sistema antigo, toque em <b>Trazer vendas de um backup</b> e escolha o arquivo de backup (por exemplo MESQ-backup-2026-12-10.json).</p></section>`}
+    ${byBuyer.map(({b,rr})=>`<h3 class="sech38">${esc(b.name)} <small class="muted">falta ${pv(sum(rr,r=>Math.max(0,r.price-invReceived(r))))}</small></h3><div class="cgrid36">${rr.map(card).join('')}</div>`).join('')}
+    ${none.length?`<h3 class="sech38">Sem cliente</h3><div class="cgrid36">${none.map(card).join('')}</div>`:''}</div>`}
+function sale38Hist(id){let r=invData().find(x=>x.id===id);if(!r)return;clientDialog('Recebimentos · '+esc(r.product),invPayments(r).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(p=>`<div class="strow"><span class="sd">${dmy(p.date).slice(0,5)}</span><span class="grow">${esc(p.notes||'Recebimento')}<small> · ${esc(s.accounts.find(a=>a.id===p.account)?.name||'conta não informada')}</small></span><b class="pv green">${money(p.value)}</b><button type="button" class="icon" title="Excluir" onclick="if(confirm('Excluir este recebimento?')){let r=invData().find(x=>x.id==='${id}');r.payments=r.payments.filter(x=>x.id!=='${p.id}');save();this.closest('dialog').close()}">${ico('trash',16,2)}</button></div>`).join(''),()=>{})}
+function sale38Import(){let i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{try{let d=JSON.parse(await i.files[0].text());d=d.data||d;
+    let rs=d.resales||[],bs=d.buyers||[];if(!rs.length&&!bs.length)return alert('Este arquivo não tem vendas.');invData();let nr=0,nb=0;
+    for(const b of bs)if(!s.buyers.some(x=>x.id===b.id||x.name===b.name)){s.buyers.push(b);nb++}
+    for(const r of rs)if(!s.resales.some(x=>x.id===r.id)){s.resales.push(r);nr++}
+    save();toast(nr||nb?`Trazido: ${nr} venda(s) e ${nb} cliente(s).`:'Essas vendas já estavam aqui.')}catch(e){alert('Não consegui ler este arquivo: '+e.message)}};i.click()}
+
+/* ===== V3.8 — início: contas, previsão dos próximos meses, vendas e avisos ===== */
+function forecast38(m){let ms=[1,2,3].map(i=>shift(m,i)),ts=all().filter(scoped);
+  let rows=ms.map(mo=>{let x=ts.filter(t=>t.month===mo),inc=sum(x.filter(t=>t.type==='Receita')),out=sum(x.filter(t=>t.type==='Despesa'&&t.wallet!=='VR')),cards=sum(x.filter(t=>t.type==='Despesa'&&t.card));return {mo,inc,out,cards,net:inc-out}});
+  return `<section class="box"><div class="hd"><h3>Próximos meses</h3><small class="muted">previsão com faturas, parcelas e fixos</small></div>${rows.map(r=>`<button class="fmrow" onclick="det36Open('net','${r.mo}')"><span class="grow"><b>${monthLabel(r.mo).split(' ')[0]}</b><small>entra ${pv(r.inc)} · sai ${pv(r.out)} <span class="muted">(cartões ${pv(r.cards)})</span></small></span><b class="pv ${r.net<0?'red':'green'}">${r.net<0?'−':'+'} ${money(Math.abs(r.net))}</b></button>`).join('')}</section>`}
+function accBox38(){let sc=$('scope').value,accs=s.accounts.filter(a=>sc==='Todos'||(a.scope||'Família')===sc),cfg=accs.filter(a=>a.configured),na=noAcc38().length;
+  return `<section class="box" id="accs36"><div class="hd"><h3>Contas</h3><span class="row">${btn('Transferir','bankTransfer()')}${btn('＋ Conta','bankSetup()')}</span></div>
+   ${cfg.length?`<div class="acctot"><small>Saldo somado</small><b class="pv">${money(sum(cfg,bankBalance))}</b></div>`:''}
+   <div class="acclist">${accs.map(a=>`<button class="accrow" onclick="${a.configured?`bankStatement('${a.id}')`:`bankSetup('${a.id}')`}"><span class="cattile" style="width:36px;height:36px;background:color-mix(in srgb, ${brandColor(a.name)} 22%, transparent);color:${(brands[a.name]||['#3D7BFF'])[0]}">${ico('bank',18)}</span><span class="grow"><span>${esc(a.name)}</span><small>${a.configured?'ver extrato':'<span class="warn">toque para definir o saldo</span>'}</small></span><b class="pv">${a.configured?money(bankBalance(a)):'—'}</b></button>`).join('')}</div>
+   ${na?`<button class="nawarn" onclick="noAccFix38()">${ico('alert',16,2)} ${na} lançamento${na>1?'s':''} pago${na>1?'s':''} sem banco: não desconta${na>1?'m':''} do saldo. Resolver ›</button>`:''}</section>`}
+function salesBox38(){let rr=invData().filter(r=>r.price-invReceived(r)>.005);if(!rr.length)return '';let left=sum(rr,r=>r.price-invReceived(r));
+  return `<section class="box"><div class="hd"><h3>Vendas a receber</h3><button class="lnk" onclick="go('Vendas')">Ver todas</button></div><div class="acctot"><small>Falta receber</small><b class="pv warn">${money(left)}</b></div>${rr.slice(0,5).map(r=>`<button class="fmrow" onclick="go('Vendas')"><span class="grow"><b>${esc(r.product)}</b><small>${esc(invBuyer(r))} · recebido ${pv(invReceived(r))} de ${pv(r.price)}</small></span><b class="pv">${money(r.price-invReceived(r))}</b></button>`).join('')}</section>`}
+(function(){const _h=home36;home36=function(m,ts){let x=_h(m,ts);
+  x=x.replace(/<section class="box" id="accs36">[\s\S]*?<\/section>/,()=>accBox38());
+  x=x.replace(/<div class="grid3">(?=<section class="box" id="accs36">)/,()=>'<div class="grid3">'+forecast38(m)+salesBox38());
+  return x}})();
+(function(){const _o=det36Open;det36Open=function(tab,m){_o(tab);if(m){det36.m=m;det36Paint()}}})();
+// páginas novas no desenho
+(function(){const _r=render;render=function(){if(page==='Vendas'){let p='Vendas';page='Configurações';_r.apply(this,arguments);page=p;$('content').innerHTML=sales38();try{navPaint()}catch{}let t=$('title');if(t)t.textContent='Vendas';applyPrivacy();return}
+  if(page!=='Cartões')CM38='';
+  return _r.apply(this,arguments)}})();
 
 bankInit();
 
